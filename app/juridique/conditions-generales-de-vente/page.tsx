@@ -43,7 +43,7 @@ export default function ConditionsGeneralesVentePage() {
               avec les clients professionnels.
             </p>
             <p className="mt-4 text-sm text-white/80">
-              Version 1.3 · entrée en vigueur le 8 septembre 2026
+              Version 1.4 · entrée en vigueur le 3 décembre 2026
             </p>
           </div>
         </div>
@@ -93,7 +93,7 @@ export default function ConditionsGeneralesVentePage() {
                     <Clock size={24} className="text-red-primary" aria-hidden="true" />
                     <h3 className="font-semibold text-gray-dark">Entrée en vigueur</h3>
                   </div>
-                  <p className="text-gray-dark">8 septembre 2026</p>
+                  <p className="text-gray-dark">3 décembre 2026</p>
                 </CardContent>
               </Card>
               <Card className="shadow hover:shadow-lg transition-shadow">
