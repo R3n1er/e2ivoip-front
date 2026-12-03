@@ -1,6 +1,6 @@
 /**
  * Contenu HTML des CGV E2I VoIP — version en ligne.
- * Généré à partir du PDF cgv.pdf (v1.3, 8 septembre 2026).
+ * Généré à partir du PDF cgv.pdf (v1.4, 3 décembre 2026).
  */
 
 export function CgvContent() {
@@ -130,8 +130,8 @@ export function CgvContent() {
       <div>
         <h3 className="text-lg font-bold text-gray-dark mt-8 first:mt-0">Article 13 — Révision des prix et coûts externes</h3>
         <p className="text-gray-dark leading-relaxed">E2I peut répercuter de façon proportionnée toute hausse justifiée d&rsquo;un coût externe nécessaire à la fourniture du Service. Cela concerne les tarifs d&rsquo;opérateurs, les licences d&rsquo;éditeurs, les infrastructures, les hébergements, les taxes, les contributions ou les obligations réglementaires.</p>
-        <p className="text-gray-dark leading-relaxed">E2I informe le Client par écrit de la nature de la hausse et de sa date d&rsquo;application avec un préavis raisonnable. Une urgence réglementaire ou une décision d&rsquo;un tiers peut imposer un délai plus court. Cette répercussion ne dépasse pas l&rsquo;impact réel de la hausse sur le Service concerné.</p>
-        <p className="text-gray-dark leading-relaxed">E2I informe le Client des autres évolutions tarifaires dans un délai suffisant. Ce délai permet au Client de refuser le renouvellement. Ces évolutions s&rsquo;appliquent à la prochaine période contractuelle.</p>
+        <p className="text-gray-dark leading-relaxed">E2I informe le Client par écrit de la nature de la hausse et de sa date d&rsquo;application. Cette information peut intervenir sans préavis ; elle est au plus tard portée sur la facture qui applique la nouvelle tarification. Cette répercussion ne dépasse pas l&rsquo;impact réel de la hausse sur le Service concerné.</p>
+        <p className="text-gray-dark leading-relaxed">Les autres évolutions tarifaires sont notifiées au Client par écrit. Elles peuvent s&rsquo;appliquer sans préavis, y compris en cours de période contractuelle. Le Client conserve la faculté de refuser le renouvellement à l&rsquo;échéance.</p>
       </div>
       <div>
         <h3 className="text-lg font-bold text-gray-dark mt-8 first:mt-0">Article 14 — Facturation</h3>
@@ -401,7 +401,7 @@ export function CgvContent() {
         <h3 className="text-lg font-bold text-gray-dark mt-8 first:mt-0">Article 46 — Modification des documents contractuels</h3>
         <p className="text-gray-dark leading-relaxed">Les CGV en ligne constituent la version de référence. Chaque version porte un numéro et une date d&rsquo;entrée en vigueur. E2I archive les versions antérieures.</p>
         <p className="text-gray-dark leading-relaxed">La version applicable à une Commande est celle acceptée lors de sa conclusion.</p>
-        <p className="text-gray-dark leading-relaxed">E2I informe le Client sur un support durable avec un préavis raisonnable avant toute modification substantielle d&rsquo;un Contrat en cours. La modification ne s&rsquo;applique pas rétroactivement aux obligations déjà exécutées.</p>
+        <p className="text-gray-dark leading-relaxed">Sauf pour les tarifs, régis par les stipulations tarifaires ci-dessus, E2I informe le Client sur un support durable avec un préavis raisonnable avant toute modification substantielle d&rsquo;un Contrat en cours. La modification ne s&rsquo;applique pas rétroactivement aux obligations déjà exécutées.</p>
         <p className="text-gray-dark leading-relaxed">Le Contrat permet d&rsquo;actualiser les paramètres opérationnels dans des documents dédiés. Ces paramètres couvrent les tarifs, les canaux de support, la liste des sous- traitants, les prérequis techniques et les destinations ouvertes.</p>
       </div>
       <div>
@@ -423,7 +423,7 @@ export function CgvContent() {
       </div>
       <div>
         <h3 className="text-lg font-bold text-gray-dark mt-8 first:mt-0">Article 50 — Entrée en vigueur</h3>
-        <p className="text-gray-dark leading-relaxed">Ces CGV entrent en vigueur le 8 septembre 2026. Elles portent le numéro de version v1.3.</p>
+        <p className="text-gray-dark leading-relaxed">Ces CGV entrent en vigueur le 3 décembre 2026. Elles portent le numéro de version v1.4.</p>
         
       </div>
     </div>
