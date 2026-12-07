@@ -1,6 +1,6 @@
 /**
  * Contenu HTML des CGV E2I VoIP — version en ligne.
- * Généré à partir du PDF cgv.pdf (v1.4, 3 décembre 2026).
+ * Généré à partir du PDF cgv.pdf (v1.5, 7 décembre 2026).
  */
 
 export function CgvContent() {
@@ -90,6 +90,7 @@ export function CgvContent() {
         <p className="text-gray-dark leading-relaxed">Le contrat entre en vigueur à sa date de conclusion. La période d&rsquo;engagement du Service principal débute à sa mise en service effective, sauf indication contraire dans la Commande.</p>
         <p className="text-gray-dark leading-relaxed">Les Services récurrents de téléphonie VoIP ont une durée initiale de trente-six mois.</p>
         <p className="text-gray-dark leading-relaxed">À la fin de cette période, le contrat se renouvelle automatiquement par tranches de trente-six mois, sauf notification de résiliation selon l&rsquo;article 10.</p>
+        <p className="text-gray-dark leading-relaxed">Les Services 3CX SMB PRO mutualisés (multitenant) font exception : leur durée initiale est de douze mois à compter de la date de signature de la Commande — le devis, ou l&rsquo;avenant pour toute souscription ultérieure. À l&rsquo;échéance, ils se renouvellent tacitement pour une nouvelle période de douze mois, la date de réengagement étant l&rsquo;anniversaire de cette même signature, sauf notification de résiliation selon l&rsquo;article 10.</p>
         <p className="text-gray-dark leading-relaxed">La Commande précise les Services sans engagement ou ceux ayant une durée différente.</p>
         
       </div>
