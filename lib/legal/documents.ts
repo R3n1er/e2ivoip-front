@@ -89,7 +89,7 @@ export const LEGAL_PDFS: readonly LegalPdfDoc[] = [
     shortTitle: "CGV",
     href: "/documents/cgv.pdf",
     pages: 17,
-    version: "v1.4",
+    version: "v1.5",
     requiredAcceptance: true,
     category: "contractuel",
     onlinePageSlug: "conditions-generales-de-vente",
