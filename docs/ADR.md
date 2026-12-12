@@ -10,6 +10,14 @@ Ce fichier centralise les décisions importantes prises sur le projet. Chaque en
 
 ## Historique
 
+### 2026-12-11 — Un formulaire pour les deux CTA Trunk SIP et portabilité
+
+- **Contexte** : sur `/devis-en-ligne`, les deux CTA pointaient vers deux anciens formulaires. Le formulaire commun permet de traiter les deux demandes dans le même parcours.
+- **Décision** : seul le routage de ces deux CTA change. Le formulaire `2jPjW9` reçoit `intent`, `source_path` et `cta_id` ; aucune valeur n’est copiée depuis la requête du visiteur. Les anciens liens restent disponibles et les autres offres ne changent pas.
+- **Conséquences** : vérifier les champs cachés et la bonne réception commerciale avant tout déploiement en production. La reprise des UTM et la mesure des soumissions PostHog feront l’objet d’un lot séparé. Pour revenir en arrière, restaurer sur ces deux CTA les destinations historiques `mDY1bl` et `w5r7rM`.
+- **Tests associés** : Jest valide le contrat des liens ; Playwright clique sur les deux CTA sur mobile et ordinateur avec un formulaire intercepté, sans soumission réelle.
+
+
 ### 2026-11-20 — Image de couverture dans les « Articles liés » du blog
 
 - **Contexte** : en bas d'un article (`/blog/[slug]`), les cartes « Articles liés » n'affichaient que le titre, l'extrait et la date, alors que le listing `/blog` montre déjà l'image de couverture de chaque article. Les cartes paraissaient vides et moins incitatives au clic.

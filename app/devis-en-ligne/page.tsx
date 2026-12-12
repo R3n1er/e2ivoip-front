@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { SafeImage as Image } from "@/components/ui/safe-image";
 import Link from "next/link";
 import { FullContactForm } from "@/components/hubspot";
-import { TALLY_FORMS } from "@/lib/constants/tally";
+import { DEVIS_TALLY_LINKS, TALLY_FORMS } from "@/lib/constants/tally";
 import { Timer, CheckCircle, Gear, Phone } from "@/lib/icons";
 import { FaqSection } from "@/components/faq-section";
 import { DEVIS_FAQ } from "@/lib/faq-data";
@@ -20,13 +20,13 @@ const devisGroups = [
       {
         title: "Devis Trunk SIP",
         description: "Lignes opérateur dimensionnées pour votre consommation",
-        href: TALLY_FORMS.TRUNK_SIP,
+        href: DEVIS_TALLY_LINKS.TRUNK_SIP,
         variant: "primary" as const,
       },
       {
         title: "Étude de portabilité",
         description: "Conservez vos numéros existants",
-        href: TALLY_FORMS.PORTABILITE,
+        href: DEVIS_TALLY_LINKS.PORTABILITE,
         variant: "secondary" as const,
       },
       {
