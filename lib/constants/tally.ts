@@ -10,6 +10,7 @@
  */
 
 const TALLY_BASE = "https://tally.so/r";
+const SIP_PORTABILITE_FORM = `${TALLY_BASE}/2jPjW9`;
 
 export const TALLY_FORMS = {
   /** Devis Trunk SIP opérateur */
@@ -31,3 +32,18 @@ export const TALLY_FORMS = {
 } as const;
 
 export type TallyFormKey = keyof typeof TALLY_FORMS;
+
+/** Liens des deux CTA du parcours Devis en ligne. Les liens historiques restent disponibles ailleurs. */
+function devisSIPUrl(intent: "trunk_sip" | "portabilite", ctaId: string): string {
+  const params = new URLSearchParams({
+    intent,
+    source_path: "/devis-en-ligne",
+    cta_id: ctaId,
+  });
+  return `${SIP_PORTABILITE_FORM}?${params}`;
+}
+
+export const DEVIS_TALLY_LINKS = {
+  TRUNK_SIP: devisSIPUrl("trunk_sip", "devis_trunk_sip"),
+  PORTABILITE: devisSIPUrl("portabilite", "etude_portabilite"),
+} as const;
