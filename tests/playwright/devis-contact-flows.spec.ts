@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
  * contact principal du site : toute rupture ici coûte directement des leads.
  */
 test.describe("Page Devis — parcours de contact", () => {
-  test("expose les huit demandes de devis vers des formulaires distincts", async ({
+  test("expose huit liens et ne partage un formulaire que pour SIP et portabilité", async ({
     page,
   }) => {
     await page.goto("/devis-en-ligne");
@@ -32,11 +32,17 @@ test.describe("Page Devis — parcours de contact", () => {
       await expect(lien).toHaveAttribute("rel", /noopener/);
 
       const href = await lien.getAttribute("href");
-      expect(href).toMatch(/^https:\/\/tally\.so\/r\/[A-Za-z0-9]+$/);
+      expect(href).toMatch(/^https:\/\/tally\.so\/r\/[A-Za-z0-9]+(?:\?.*)?$/);
       hrefs.push(href!);
     }
 
     expect(new Set(hrefs).size).toBe(8);
+    const [trunk, portabilite, ...dedies] = hrefs.map((href) => new URL(href));
+    expect(trunk.pathname).toBe("/r/2jPjW9");
+    expect(portabilite.pathname).toBe(trunk.pathname);
+    expect(dedies).toHaveLength(6);
+    expect(dedies.every((url) => !url.search && url.pathname !== trunk.pathname)).toBe(true);
+    expect(new Set(dedies.map((url) => url.pathname)).size).toBe(6);
   });
 
   test("regroupe les demandes par famille d'offre", async ({ page }) => {
