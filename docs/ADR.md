@@ -10,6 +10,16 @@ Ce fichier centralise les décisions importantes prises sur le projet. Chaque en
 
 ## Historique
 
+### 2026-12-26 — Mise à jour de sécurité des dépendances (Next.js 16.5.3, retrait de critters)
+
+- **Contexte** : `npm audit` relevait 43 vulnérabilités sur `dev`, dont 1 critique et 11 élevées, et faisait échouer `npm run validate`.
+- **Décision** :
+  - `npm audit fix` sans `--force` : Next.js 16.4.3 → 16.5.3, dépendances transitives à jour.
+  - Retrait de `critters` et de `experimental.optimizeCss`. Next.js ne s'en sert que pour le routeur `pages`, absent du site : le HTML des 32 pages prérendues est identique avec et sans.
+  - `overrides.parse5` en `^8.1.1` : `jsdom` 26, imposé par `jest-environment-jsdom`, tire une version vulnérable. À retirer quand Jest passera à un `jsdom` plus récent.
+- **Conséquences** : plus aucune vulnérabilité élevée ni critique. Il reste 18 modérées, sous le seuil bloquant (`--audit-level=high`).
+- **Tests associés** : Jest, Playwright, types, lint et build.
+
 ### 2026-12-26 — Visibilité Bing et territoires (sitemap daté, IndexNow, liens territoriaux)
 
 - **Contexte** : l'audit Bing Webmaster (26/09 → 24/12/2026) relève 13 clics et 376 impressions, sans erreur d'exploration. Le sitemap datait les pages statiques de l'heure de génération, IndexNow était absent, l'offre 3CX SMB mutualisée manquait au sitemap. Les quatre pages territoriales ne recevaient de lien que du hub, et leurs titres ignoraient « VoIP » et « trunk SIP », les mots recherchés sur Bing.
