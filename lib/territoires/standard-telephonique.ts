@@ -195,9 +195,9 @@ export const STANDARD_TELEPHONE_TERRITORIES: readonly StandardTerritory[] = [
     subjectLabel: "La Guyane",
     preposition: "en",
     longLabel: "Guyane",
-    title: "Standard téléphonique en Guyane",
+    title: "Standard téléphonique et trunk SIP en Guyane",
     description:
-      "Standard téléphonique en Guyane : opérateur établi à Cayenne, ligne locale 0594, portabilité de vos numéros. Le cuivre ferme déjà — vérifions votre commune.",
+      "Opérateur VoIP en Guyane, établi à Cayenne : standard téléphonique, trunk SIP et portabilité des numéros 0594. Le cuivre ferme : vérifions votre commune.",
     indicatif: "0594",
     phone: phoneFor("Guyane"),
     copper: {
@@ -256,9 +256,9 @@ export const STANDARD_TELEPHONE_TERRITORIES: readonly StandardTerritory[] = [
     subjectLabel: "La Martinique",
     preposition: "en",
     longLabel: "Martinique",
-    title: "Standard téléphonique en Martinique",
+    title: "Standard téléphonique et trunk SIP en Martinique",
     description:
-      "Standard téléphonique d'entreprise en Martinique : migration de votre PABX, portabilité des numéros 0596 et calendrier communal de fermeture du cuivre.",
+      "Opérateur VoIP en Martinique : standard téléphonique, trunk SIP, portabilité des numéros 0596 et calendrier communal de fermeture du cuivre.",
     indicatif: "0596",
     phone: phoneFor("Martinique"),
     copper: {
@@ -296,9 +296,9 @@ export const STANDARD_TELEPHONE_TERRITORIES: readonly StandardTerritory[] = [
     subjectLabel: "La Guadeloupe",
     preposition: "en",
     longLabel: "Guadeloupe",
-    title: "Standard téléphonique en Guadeloupe",
+    title: "Standard téléphonique et trunk SIP en Guadeloupe",
     description:
-      "Standard téléphonique en Guadeloupe : migration de votre PABX, portabilité des numéros 0590 et calendrier communal de fermeture du cuivre.",
+      "Opérateur VoIP en Guadeloupe : standard téléphonique, trunk SIP, portabilité des numéros 0590 et calendrier communal de fermeture du cuivre.",
     indicatif: "0590",
     phone: phoneFor("Guadeloupe"),
     copper: {
@@ -351,9 +351,9 @@ export const STANDARD_TELEPHONE_TERRITORIES: readonly StandardTerritory[] = [
     subjectLabel: "La Réunion",
     preposition: "à",
     longLabel: "La Réunion",
-    title: "Standard téléphonique à La Réunion",
+    title: "Standard téléphonique et trunk SIP à La Réunion",
     description:
-      "Standard téléphonique à La Réunion : migration de votre PABX, portabilité des numéros 0263 et calendrier communal de fermeture du cuivre.",
+      "Opérateur VoIP à La Réunion : standard téléphonique, trunk SIP, portabilité des numéros 0263 et calendrier communal de fermeture du cuivre.",
     indicatif: "0263",
     phone: phoneFor("La Reunion"),
     copper: {

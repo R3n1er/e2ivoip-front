@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { SafeImage as Image } from "@/components/ui/safe-image";
+import { LiensTerritoires } from "@/components/territoires/liens-territoires";
 import { FaqSection } from "@/components/faq-section";
 import { ClientsCarousel } from "@/components/clients-carousel";
 import { CTAButton, CTAButtonMarine } from "@/components/ui/cta-button";
@@ -17,7 +18,7 @@ import {
 } from "@/lib/offres/portabilite";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Trunk SIP au Compteur DOM - E2I VoIP | Passerelle SIP Antilles-Guyane-Réunion",
+  title: "Trunk SIP au compteur Antilles, Guyane, Réunion",
   description:
     "Trunk SIP au compteur DOM : payez uniquement vos consommations réelles. Connexions SIP locales Antilles-Guyane-Réunion. Création et portabilité de numéros locaux. Économisez jusqu'à 20%.",
   keywords:
@@ -355,6 +356,8 @@ export default function TrunkSIPCompteur() {
 
         {/* Ils nous font confiance */}
         <ClientsCarousel />
+
+        <LiensTerritoires sujet="Trunk SIP" />
 
         {/* FAQ */}
         <section className="py-16 bg-white">
