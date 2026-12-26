@@ -31,11 +31,6 @@ const nextConfig = {
     ],
   },
 
-  // Optimisations des performances
-  experimental: {
-    optimizeCss: process.env.NODE_ENV === "production",
-  },
-
   // Compression et minification
   compress: true,
   poweredByHeader: false,
