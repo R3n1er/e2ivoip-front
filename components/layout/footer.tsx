@@ -66,7 +66,18 @@ export function Footer() {
               <div className="space-y-2 text-sm">
                 {TERRITORY_PHONES.filter(p => p.territory !== 'France').map((phone) => (
                   <div key={phone.territory} className="flex justify-between items-center py-1.5">
-                    <span className="text-gray-secondary font-black text-xs uppercase tracking-[0.15em]">{phone.territory} :</span>
+                    <span className="text-gray-secondary font-black text-xs uppercase tracking-[0.15em]">
+                      {phone.page ? (
+                        <Link
+                          href={phone.page.href}
+                          className="hover:text-red-text transition-colors"
+                        >
+                          {phone.territory} :
+                        </Link>
+                      ) : (
+                        <>{phone.territory} :</>
+                      )}
+                    </span>
                     <PhoneLink
                       phone={phone}
                       className="text-gray-dark font-black hover:text-red-primary transition-colors"

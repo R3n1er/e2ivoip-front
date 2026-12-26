@@ -10,6 +10,17 @@ Ce fichier centralise les décisions importantes prises sur le projet. Chaque en
 
 ## Historique
 
+### 2026-12-26 — Visibilité Bing et territoires (sitemap daté, IndexNow, liens territoriaux)
+
+- **Contexte** : l'audit Bing Webmaster (26/09 → 24/12/2026) relève 13 clics et 376 impressions, sans erreur d'exploration. Le sitemap datait les pages statiques de l'heure de génération, IndexNow était absent, l'offre 3CX SMB mutualisée manquait au sitemap. Les quatre pages territoriales ne recevaient de lien que du hub, et leurs titres ignoraient « VoIP » et « trunk SIP », les mots recherchés sur Bing.
+- **Décision** :
+  - **Territoires** : titres « Standard téléphonique et trunk SIP + lieu », descriptions « Opérateur VoIP + lieu ». Bloc `LiensTerritoires` sur l'accueil, `/telephonie-3cx` et les deux pages Trunk SIP ; territoires cliquables au pied de page. Pas de nouvelles pages par ville ou par offre : elles seraient des pages satellites.
+  - **Français** : « en La Réunion » corrigé en « à La Réunion » dans la FAQ et le JSON-LD.
+  - **Sitemap** : dates réelles issues de git (`lib/seo/page-dates.json`, régénéré par `npm run seo:dates` après modification d'une page). Ajout de `/telephonie-entreprise/3cx-smb-mutualisee`, retrait de `/juridique` qui redirige.
+  - **IndexNow** : cron Vercel quotidien (`vercel.json` → `/api/cron/indexnow`) qui signale les pages modifiées depuis 7 jours, en production seulement.
+- **Conséquences** : le cron répond 401 tant que `CRON_SECRET` n'est pas défini sur Vercel. Google n'utilise pas IndexNow. Une page dont la date n'est pas régénérée n'est pas signalée.
+- **Tests associés** : `tests/seo-bing-territoires.test.tsx`, `tests/sitemap-dates.test.ts`, `tests/api/indexnow.test.ts`.
+
 ### 2026-11-20 — Image de couverture dans les « Articles liés » du blog
 
 - **Contexte** : en bas d'un article (`/blog/[slug]`), les cartes « Articles liés » n'affichaient que le titre, l'extrait et la date, alors que le listing `/blog` montre déjà l'image de couverture de chaque article. Les cartes paraissaient vides et moins incitatives au clic.
