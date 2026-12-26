@@ -1305,6 +1305,7 @@ export const FAQ_STANDARD_TELEPHONIQUE: RichFaqItem[] = [
  */
 interface TerritoryFaqInput {
   label: string;
+  preposition: "en" | "à";
   indicatif: string;
   phone: { number: string };
   copper: {
@@ -1332,23 +1333,23 @@ function copperAnswerText(territory: TerritoryFaqInput): string {
   const phrases = [...fait, ...prevu];
 
   if (phrases.length === 0) {
-    return `En ${territory.label} (${territory.copper.lot}), aucune commune n'a encore de date de fermeture publiée.`;
+    return `${territory.preposition === "à" ? "À" : "En"} ${territory.label} (${territory.copper.lot}), aucune commune n'a encore de date de fermeture publiée.`;
   }
 
-  return `En ${territory.label}, le réseau cuivre ferme commune par commune (${territory.copper.lot}) : ${phrases.join(", ")}.`;
+  return `${territory.preposition === "à" ? "À" : "En"} ${territory.label}, le réseau cuivre ferme commune par commune (${territory.copper.lot}) : ${phrases.join(", ")}.`;
 }
 
 export function buildTerritoryFaq(territory: TerritoryFaqInput): RichFaqItem[] {
   const zonesSample = territory.zones.slice(0, 4).join(", ");
   return [
     {
-      question: `Quel opérateur de standard téléphonique pour une entreprise en ${territory.label} ?`,
-      answerText: `E2I VoIP installe et maintient des standards téléphoniques hébergés en ${territory.label}. Nos clients sont joints sur une ligne locale en ${territory.indicatif} au ${territory.phone.number}. Nous intervenons notamment à ${zonesSample}, avec portabilité des numéros ${territory.indicatif} existants.`,
+      question: `Quel opérateur de standard téléphonique pour une entreprise ${territory.preposition} ${territory.label} ?`,
+      answerText: `E2I VoIP installe et maintient des standards téléphoniques hébergés ${territory.preposition} ${territory.label}. Nos clients sont joints sur une ligne locale en ${territory.indicatif} au ${territory.phone.number}. Nous intervenons notamment à ${zonesSample}, avec portabilité des numéros ${territory.indicatif} existants.`,
       answer: (
         <div className="space-y-3">
           <p>
             <strong>E2I VoIP</strong> installe et maintient des standards téléphoniques
-            hébergés en <strong>{territory.label}</strong>.
+            hébergés {territory.preposition} <strong>{territory.label}</strong>.
           </p>
           <p>
             Nos clients sont joints sur une ligne locale en {territory.indicatif} au{" "}
@@ -1359,7 +1360,7 @@ export function buildTerritoryFaq(territory: TerritoryFaqInput): RichFaqItem[] {
       ),
     },
     {
-      question: `Quand le réseau cuivre ferme-t-il en ${territory.label} ?`,
+      question: `Quand le réseau cuivre ferme-t-il ${territory.preposition} ${territory.label} ?`,
       // Le calendrier est COMMUNAL, jamais départemental : annoncer une date
       // unique pour un territoire entier est factuellement faux, et c'est aussi
       // se priver du meilleur argument — une commune déjà coupée est une preuve
@@ -1395,15 +1396,15 @@ export function buildTerritoryFaq(territory: TerritoryFaqInput): RichFaqItem[] {
       ),
     },
     {
-      question: `Intervenez-vous sur site en ${territory.label} ?`,
+      question: `Intervenez-vous sur site ${territory.preposition} ${territory.label} ?`,
       // La réponse doit parler du territoire de la page. Une version antérieure
       // répondait « nous sommes établis en Guyane » quel que soit le territoire,
       // ce qui, sur une future page Martinique, répondait à côté de la question.
-      answerText: `Oui. Nous intervenons en ${territory.label}, notamment à ${zonesSample}, avec une ligne locale en ${territory.indicatif}. Selon la nature du chantier, l'installation se fait à distance ou sur site. Les besoins qui exigent un déplacement sont qualifiés lors de l'audit préalable.`,
+      answerText: `Oui. Nous intervenons ${territory.preposition} ${territory.label}, notamment à ${zonesSample}, avec une ligne locale en ${territory.indicatif}. Selon la nature du chantier, l'installation se fait à distance ou sur site. Les besoins qui exigent un déplacement sont qualifiés lors de l'audit préalable.`,
       answer: (
         <div className="space-y-3">
           <p>
-            Oui. Nous intervenons <strong>en {territory.label}</strong>,
+            Oui. Nous intervenons <strong>{territory.preposition} {territory.label}</strong>,
             notamment à {zonesSample}, avec une ligne locale en{" "}
             {territory.indicatif}.
           </p>

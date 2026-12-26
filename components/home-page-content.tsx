@@ -4,6 +4,7 @@ import { HomepageHeroSectionSimple } from "@/components/homepage-hero-section-si
 import { TransformationSection } from "@/components/transformation-section";
 import { ServicesSectionSimple } from "@/components/services-section-simple";
 import { AboutSectionSimple } from "@/components/about-section-simple";
+import { LiensTerritoires } from "@/components/territoires/liens-territoires";
 import { ContactSectionSimple } from "@/components/contact-section-simple";
 
 export function HomePageContent() {
@@ -14,6 +15,7 @@ export function HomePageContent() {
         <TransformationSection />
         <AboutSectionSimple />
         <ServicesSectionSimple />
+        <LiensTerritoires sujet="Téléphonie IP" />
         <ContactSectionSimple />
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
+import { PAGE_DATES } from "@/lib/seo/page-dates";
 import { getBlogPostsForSitemap } from "@/lib/blog-source";
 import {
   getPublishedTerritories,
@@ -19,7 +20,10 @@ import {
  * `/blog/tag/*` (voir `redirects()` dans next.config.js) et doivent donc être
  * déclarées ici.
  *
- * ⚠️ Toute nouvelle page publique doit être ajoutée ici.
+ * `/juridique` est absent : cette URL redirige vers les mentions légales.
+ *
+ * ⚠️ Toute nouvelle page publique doit être ajoutée ici. Après modification
+ * d'une page, `npm run seo:dates` met à jour sa date.
  */
 
 /**
@@ -67,8 +71,6 @@ function standardTelephoneSitemapEntries(): Entry[] {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-
   const routes: Entry[] = [
     // Accueil
     { path: "", changeFrequency: "daily", priority: 1.0 },
@@ -81,6 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/telephonie-entreprise/trunk-sip-agents-ia", changeFrequency: "weekly", priority: 0.9 },
     { path: "/telephonie-entreprise/trunk-sip-compteur", changeFrequency: "monthly", priority: 0.8 },
     { path: "/telephonie-entreprise/trunk-sip-illimite", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/telephonie-entreprise/3cx-smb-mutualisee", changeFrequency: "monthly", priority: 0.8 },
     { path: "/telephonie-entreprise/pbx-yeastar", changeFrequency: "monthly", priority: 0.8 },
     // 3CX SMB SOLO : offre mono-utilisateur, distincte de la SMB mutualisée (3 à 8).
     { path: "/telephonie-entreprise/3cx-smb-solo", changeFrequency: "monthly", priority: 0.8 },
@@ -109,7 +112,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Légal
     { path: "/juridique/mentions-legales", changeFrequency: "yearly", priority: 0.3 },
-    { path: "/juridique", changeFrequency: "yearly", priority: 0.4 },
     { path: "/juridique/politique-confidentialite", changeFrequency: "yearly", priority: 0.3 },
     { path: "/juridique/exercer-mes-droits", changeFrequency: "yearly", priority: 0.3 },
     { path: "/juridique/conditions-generales-de-vente", changeFrequency: "yearly", priority: 0.3 },
@@ -119,7 +121,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = routes.map(
     ({ path, changeFrequency, priority }) => ({
       url: `${SITE_URL}${path}`,
-      lastModified: now,
+      lastModified: PAGE_DATES[path],
       changeFrequency,
       priority,
     })
@@ -127,7 +129,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const categoryEntries: MetadataRoute.Sitemap = BLOG_CATEGORIES.map((slug) => ({
     url: `${SITE_URL}/blog/categorie/${slug}`,
-    lastModified: now,
     changeFrequency: "weekly",
     priority: 0.5,
   }));
@@ -147,7 +148,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ? new Date(post.modifiedDate)
           : post.publishDate
             ? new Date(post.publishDate)
-            : now,
+            : undefined,
         changeFrequency: "monthly" as const,
         priority: 0.7,
       }));

@@ -70,7 +70,7 @@ export async function generateMetadata({
   return pageMetadata({
     title: t.title,
     description: t.description,
-    keywords: `standard téléphonique ${t.label}, standard téléphonique entreprise ${t.label}, installateur téléphonie ${t.label}, remplacer standard téléphonique ${t.label}, PABX ${t.label}, téléphonie IP ${t.indicatif}`,
+    keywords: `standard téléphonique ${t.label}, standard téléphonique entreprise ${t.label}, installateur téléphonie ${t.label}, remplacer standard téléphonique ${t.label}, PABX ${t.label}, trunk SIP ${t.label}, opérateur VoIP ${t.label}, téléphonie IP ${t.indicatif}`,
     path: standardTelephoneHref(t.slug),
   });
 }
@@ -105,7 +105,7 @@ export default async function StandardTelephoniqueTerritoirePage({
               </h1>
               <p className="text-xl text-gray-secondary leading-relaxed mb-8">
                 Migration de votre PABX, portabilité de vos numéros{" "}
-                {t.indicatif} et accompagnement par un opérateur{" "}
+                {t.indicatif} et accompagnement par un opérateur VoIP{" "}
                 {t.presence === "established"
                   ? "établi à Cayenne"
                   : "des DOM, établi à Cayenne"}
@@ -371,7 +371,7 @@ export default async function StandardTelephoniqueTerritoirePage({
                   linkLabel: "Voir les solutions dédiées",
                 },
                 {
-                  title: "Raccordement au réseau",
+                  title: `Trunk SIP ${t.preposition} ${t.label}`,
                   text: `Le lien vers le réseau public, facturé au canal d'appel simultané. Numéros ${t.indicatif} locaux et portabilité de vos numéros.`,
                   href: "/telephonie-entreprise/trunk-sip-compteur",
                   linkLabel: "Voir les raccordements",
@@ -431,7 +431,7 @@ export default async function StandardTelephoniqueTerritoirePage({
       <JsonLd
         data={{
           ...serviceSchema({
-            name: `Standard téléphonique d'entreprise en ${t.label}`,
+            name: `Standard téléphonique d'entreprise ${t.preposition} ${t.label}`,
             description: t.description,
             path: standardTelephoneHref(t.slug),
           }),

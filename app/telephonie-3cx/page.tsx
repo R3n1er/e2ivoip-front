@@ -4,6 +4,7 @@ import NextLink from "next/link";
 import { SafeImage as Image } from "@/components/ui/safe-image";
 import { CTAButton, CTAButtonMarine } from "@/components/ui/cta-button";
 import { ContactSectionSimple } from "@/components/contact-section-simple";
+import { LiensTerritoires } from "@/components/territoires/liens-territoires";
 import { FaqSection } from "@/components/faq-section";
 import { FAQ_3CX } from "@/lib/faq-data";
 import { PhoneLink } from "@/components/ui/phone-link";
@@ -699,6 +700,7 @@ export default function Telephonie3CX() {
         </section>
 
         {/* Contact */}
+        <LiensTerritoires sujet="Standard 3CX" />
         <FaqSection items={FAQ_3CX} title="Questions fréquentes sur 3CX" />
         <ContactSectionSimple />
       </main>

@@ -3,12 +3,13 @@ import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { SafeImage as Image } from "@/components/ui/safe-image";
 import { CTAButton, CTAButtonMarine } from "@/components/ui/cta-button";
+import { LiensTerritoires } from "@/components/territoires/liens-territoires";
 import { FaqSection } from "@/components/faq-section";
 import { FAQ_TRUNK_ILLIMITE } from "@/lib/faq-data";
 import { Chat, Phone, Infinity, CheckCircle, Globe, Users, MapTrifold, Shield, Info, Calculator, MapPin, TrendUp, Rocket, PhoneCall, Timer } from '@/lib/icons';
 
 export const metadata: Metadata = pageMetadata({
-  title: "Trunk SIP Illimité DOM - E2I VoIP | Appels Fixes Illimités France & DOM",
+  title: "Trunk SIP illimité vers les fixes France et DOM",
   description:
     "Trunk SIP illimité vers les fixes de France métropolitaine et des DOM, de 4 à 16 appels simultanés. Mobiles au compteur. Fair use : centres d'appels exclus.",
   keywords:
@@ -546,6 +547,7 @@ export default function TrunkSIPIllimite() {
         </section>
 
         {/* FAQ */}
+        <LiensTerritoires sujet="Trunk SIP" />
         <FaqSection items={FAQ_TRUNK_ILLIMITE} title="Questions fréquentes sur le Trunk SIP Illimité" />
       </main>
     </div>
